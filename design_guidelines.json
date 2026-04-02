@@ -1,0 +1,144 @@
+{
+  "theme": "Light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "emotional_tone": "Authority, clarity, function-first, professional",
+  "typography": {
+    "fonts": {
+      "headings": "Chivo, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "IBM Plex Mono, monospace",
+      "import_urls": [
+        "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&display=swap",
+        "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
+        "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      ]
+    },
+    "scales": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-gray-900",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-gray-900",
+      "h3": "text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-gray-800",
+      "h4": "text-lg sm:text-xl font-semibold text-gray-800",
+      "body": "text-base font-normal leading-relaxed text-gray-600",
+      "small": "text-sm font-medium text-gray-500",
+      "overline": "text-xs font-semibold tracking-[0.2em] uppercase text-gray-500"
+    }
+  },
+  "colors": {
+    "background": {
+      "page": "bg-slate-50",
+      "card": "bg-white",
+      "glass": "bg-white/80 backdrop-blur-xl",
+      "header": "bg-white border-b border-gray-200"
+    },
+    "text": {
+      "primary": "text-gray-900",
+      "secondary": "text-gray-600",
+      "muted": "text-gray-400",
+      "inverted": "text-white"
+    },
+    "brand": {
+      "primary": "bg-blue-700 hover:bg-blue-800 text-white",
+      "primary_text": "text-blue-700",
+      "accent": "bg-gray-900 hover:bg-gray-800 text-white"
+    },
+    "status": {
+      "success": "text-emerald-700 bg-emerald-50",
+      "success_chart": "#059669",
+      "warning": "text-amber-700 bg-amber-50",
+      "warning_chart": "#D97706",
+      "critical": "text-red-700 bg-red-50",
+      "critical_chart": "#DC2626",
+      "info": "text-blue-700 bg-blue-50",
+      "info_chart": "#1D4ED8"
+    },
+    "border": {
+      "default": "border-gray-200",
+      "focus": "ring-2 ring-blue-500 ring-offset-1"
+    },
+    "chart_palette": [
+      "#1D4ED8",
+      "#059669",
+      "#D97706",
+      "#DC2626",
+      "#4B5563",
+      "#8B5CF6",
+      "#06B6D4"
+    ]
+  },
+  "layout_and_spacing": {
+    "philosophy": "Control Room Grid. High density but rigorous alignment.",
+    "grid": {
+      "base": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
+      "gap": "gap-4 md:gap-6",
+      "kpi_card": "col-span-1",
+      "primary_chart": "col-span-2 lg:col-span-3",
+      "secondary_chart": "col-span-1 lg:col-span-2",
+      "full_width": "col-span-1 md:col-span-3 lg:col-span-4"
+    },
+    "spacing": {
+      "section_y": "py-8 md:py-12",
+      "card_padding": "p-4 sm:p-6",
+      "page_container": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
+    },
+    "surface": {
+      "card_style": "rounded-md border border-gray-200 bg-white shadow-sm",
+      "table_style": "w-full text-left border-collapse",
+      "glass_header": "sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "inline-flex items-center justify-center rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors",
+      "secondary": "inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors",
+      "danger": "inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+    },
+    "inputs": {
+      "default": "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm transition-colors px-3 py-2 border",
+      "file_dropzone": "mt-1 flex justify-center rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 hover:border-blue-500 hover:bg-blue-50 transition-colors"
+    },
+    "badges": {
+      "default": "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+    },
+    "charts": {
+      "library": "Recharts",
+      "tooltip": "bg-white border border-gray-200 shadow-md rounded-md p-3 text-sm font-medium text-gray-900",
+      "axis": "text-xs font-mono text-gray-500",
+      "grid": "stroke-gray-100 stroke-dasharray-3-3"
+    },
+    "shadcn_overrides": {
+      "card": "rounded-md border border-gray-200 shadow-sm",
+      "tabs_list": "h-auto bg-gray-100 p-1 rounded-md",
+      "tabs_trigger": "data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm rounded text-sm font-medium py-1.5 px-3 transition-all",
+      "table_header": "bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider"
+    }
+  },
+  "icons_and_assets": {
+    "library": "lucide-react",
+    "usage": "Use stroke-width 1.5 for a professional, precise look.",
+    "images": {
+      "avatar": "https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBlcnNvbiUyMGhlYWRzaG90fGVufDB8fHx8MTc3NTE0OTAzN3ww&ixlib=rb-4.1.0&q=85",
+      "upload_bg_pattern": "https://images.pexels.com/photos/3137073/pexels-photo-3137073.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    }
+  },
+  "motion_and_interactions": {
+    "hover": "Subtle shifts. E.g., background darken slightly, borders shift from gray-200 to gray-300.",
+    "transitions": "transition-all duration-200 ease-in-out",
+    "charts_animation": "Slow, smooth render. Recharts default animation with 500ms duration."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure text meets WCAG AA standards (4.5:1 for normal text). Use focus rings on all interactive elements.",
+    "testing_attributes": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"upload-primary-sales-btn\"`, `data-testid=\"kpi-total-revenue\"`)."
+  },
+  "instructions_to_main_agent": [
+    "Install the required font faces in the main CSS file using the provided import URLs.",
+    "Configure Tailwind with the specified colors and fonts.",
+    "Implement the 6 pages/tabs: Upload Page, Main Dashboard, SKU Deep Dive, Sales Analysis, Stock Analysis, Settings/Column Mapping.",
+    "Use Recharts for all data visualization, applying the specified chart_palette.",
+    "Use lucide-react icons with a 1.5 stroke width for a clean, sharp aesthetic.",
+    "Ensure all components, specifically cards and tables, strictly follow the 'Swiss & High-Contrast' archetype: minimal borders (1px gray-200), no heavy drop shadows, and rigorous alignment.",
+    "The Upload Page should utilize the 'upload_bg_pattern' in a subtle way (e.g., low opacity or masked) to enhance the technical feel without distracting from the drop zones.",
+    "Do NOT use HTML native date pickers or selects; use Shadcn UI components for all complex interactions.",
+    "Make sure all grid structures adhere to the 'Control Room Grid' philosophy outlined in layout_and_spacing.",
+    "Implement all logic in the backend (FastAPI) as in-memory file processing and return robust JSON payloads for the frontend charts."
+  ]
+}
