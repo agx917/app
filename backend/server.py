@@ -229,6 +229,18 @@ def get_stock_status(doh: float) -> str:
 def to_num(series: pd.Series) -> pd.Series:
     return pd.to_numeric(series, errors='coerce').fillna(0)
 
+def safe_str(val) -> str:
+    """Convert value to string, replacing NaN/None/nan with empty string."""
+    if val is None:
+        return ''
+    try:
+        if isinstance(val, float) and np.isnan(val):
+            return ''
+    except Exception:
+        pass
+    s = str(val).strip()
+    return '' if s.lower() in ('nan', 'none', 'nat', '') else s
+
 def filter_dist(df: pd.DataFrame, dist_col: str, dist_name: str) -> pd.DataFrame:
     return df[df[dist_col].astype(str).str.strip().str.lower() == dist_name.strip().lower()]
 
@@ -393,11 +405,11 @@ async def get_distributors(session_id: str):
                     dist_data[name] = {
                         'dist_name': name,
                         'dist_id': did,
-                        'zone': str(meta_row.get(m.get('zone'), '')) if m.get('zone') and m.get('zone') in meta.columns else '',
-                        'region': str(meta_row.get(m.get('region'), '')) if m.get('region') and m.get('region') in meta.columns else '',
-                        'super_name': str(meta_row.get(m.get('super_name'), '')) if m.get('super_name') and m.get('super_name') in meta.columns else '',
-                        'ase': str(meta_row.get(m.get('ase'), '')) if m.get('ase') and m.get('ase') in meta.columns else '',
-                        'so': str(meta_row.get(m.get('so'), '')) if m.get('so') and m.get('so') in meta.columns else '',
+                        'zone': safe_str(meta_row.get(m.get('zone'), '')) if m.get('zone') and m.get('zone') in meta.columns else '',
+                        'region': safe_str(meta_row.get(m.get('region'), '')) if m.get('region') and m.get('region') in meta.columns else '',
+                        'super_name': safe_str(meta_row.get(m.get('super_name'), '')) if m.get('super_name') and m.get('super_name') in meta.columns else '',
+                        'ase': safe_str(meta_row.get(m.get('ase'), '')) if m.get('ase') and m.get('ase') in meta.columns else '',
+                        'so': safe_str(meta_row.get(m.get('so'), '')) if m.get('so') and m.get('so') in meta.columns else '',
                         'opening_stock': round(op, 2),
                         'closing_stock': round(cl, 2),
                         'current_stock': round(current, 2),
@@ -541,7 +553,7 @@ async def _get_distributor_detail(session_id: str, dist_name: str):
                 for key, label in info_fields.items():
                     col = m.get(key)
                     if col and col in dist_df.columns:
-                        result["info"][label] = str(first.get(col, ''))
+                        result["info"][label] = safe_str(first.get(col, ''))
 
                 op = result["kpis"].get('opening_stock', 0)
                 cl = result["kpis"].get('closing_stock', 0)
@@ -678,9 +690,9 @@ async def get_distributor_skus(session_id: str, dist_name: str):
                 skus[sku_key] = {
                     'sku_id': sku_key,
                     'sku_name': sku_nm,
-                    'category': str(row.get(cat_col, '')) if cat_col and cat_col in dist_df.columns else '',
-                    'sub_category': str(row.get(sub_cat_col, '')) if sub_cat_col and sub_cat_col in dist_df.columns else '',
-                    'division': str(row.get(div_col, '')) if div_col and div_col in dist_df.columns else '',
+                    'category': safe_str(row.get(cat_col, '')) if cat_col and cat_col in dist_df.columns else '',
+                    'sub_category': safe_str(row.get(sub_cat_col, '')) if sub_cat_col and sub_cat_col in dist_df.columns else '',
+                    'division': safe_str(row.get(div_col, '')) if div_col and div_col in dist_df.columns else '',
                     'opening_stock': round(op, 2),
                     'closing_stock': round(cl, 2),
                     'current_stock': round(current, 2),
