@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Package, TrendingUp, AlertTriangle,
@@ -304,9 +304,10 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
               ) : skus.map((sku, i) => {
                 const isExp = expanded === sku.sku_name;
                 const daily = skuDaily?.skus?.[sku.sku_name]?.daily || [];
+                const rowKey = sku.sku_name || `sku-${i}`;
                 return (
-                  <>
-                    <tr key={i} data-testid={`sku-row-${i}`}
+                  <React.Fragment key={rowKey}>
+                    <tr data-testid={`sku-row-${i}`}
                       className={`transition-colors ${isExp ? 'bg-blue-50/30 dark:bg-blue-500/10' : 'hover:bg-white/20 dark:hover:bg-white/5'}`}>
                       <td className="px-3 py-2.5 text-center">
                         <button onClick={() => setExpanded(isExp ? null : sku.sku_name)}
@@ -335,7 +336,7 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                       <td className="px-3 py-2.5"><StatusDot status={sku.stock_status} /></td>
                     </tr>
                     {isExp && (
-                      <tr key={`${i}-exp`}>
+                      <tr>
                         <td colSpan={12} className="px-5 pb-5 bg-blue-50/20 dark:bg-blue-500/5">
                           <div className="glass-card rounded-xl p-4 mt-2 border border-blue-100/50 dark:border-blue-500/15">
                             <p className="font-serif text-xs font-bold text-blue-700 dark:text-blue-400 mb-3">
@@ -389,7 +390,7 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                         </td>
                       </tr>
                     )}
-                  </>
+                  </React.Fragment>
                 );
               })}
             </tbody>
