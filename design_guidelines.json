@@ -1,144 +1,113 @@
 {
-  "theme": "Light",
-  "archetype": "Archetype 4 (Swiss & High-Contrast)",
-  "emotional_tone": "Authority, clarity, function-first, professional",
-  "typography": {
-    "fonts": {
-      "headings": "Chivo, sans-serif",
-      "body": "IBM Plex Sans, sans-serif",
-      "mono": "IBM Plex Mono, monospace",
-      "import_urls": [
-        "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&display=swap",
-        "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap",
-        "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-      ]
-    },
-    "scales": {
-      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none text-gray-900",
-      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-gray-900",
-      "h3": "text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-gray-800",
-      "h4": "text-lg sm:text-xl font-semibold text-gray-800",
-      "body": "text-base font-normal leading-relaxed text-gray-600",
-      "small": "text-sm font-medium text-gray-500",
-      "overline": "text-xs font-semibold tracking-[0.2em] uppercase text-gray-500"
-    }
-  },
+  "theme": "light_dark_toggle",
+  "archetype": "Archetype 4: Swiss & High-Contrast (fused with Glassmorphism 2.0)",
+  "emotional_tone": "Premium, authoritative, crystal-clear, and highly professional",
   "colors": {
-    "background": {
-      "page": "bg-slate-50",
-      "card": "bg-white",
-      "glass": "bg-white/80 backdrop-blur-xl",
-      "header": "bg-white border-b border-gray-200"
+    "light_mode": {
+      "background": "bg-slate-50",
+      "surface_glass": "bg-white/60",
+      "surface_solid": "bg-white",
+      "border": "border-white/40",
+      "border_subtle": "border-slate-200/50",
+      "text_primary": "text-slate-900",
+      "text_secondary": "text-slate-600",
+      "primary_brand": "bg-blue-600",
+      "primary_brand_hover": "hover:bg-blue-700 hover:text-white",
+      "accent_positive": "text-emerald-600 bg-emerald-50",
+      "accent_warning": "text-amber-600 bg-amber-50",
+      "accent_critical": "text-rose-600 bg-rose-50"
     },
-    "text": {
-      "primary": "text-gray-900",
-      "secondary": "text-gray-600",
-      "muted": "text-gray-400",
-      "inverted": "text-white"
-    },
-    "brand": {
-      "primary": "bg-blue-700 hover:bg-blue-800 text-white",
-      "primary_text": "text-blue-700",
-      "accent": "bg-gray-900 hover:bg-gray-800 text-white"
-    },
-    "status": {
-      "success": "text-emerald-700 bg-emerald-50",
-      "success_chart": "#059669",
-      "warning": "text-amber-700 bg-amber-50",
-      "warning_chart": "#D97706",
-      "critical": "text-red-700 bg-red-50",
-      "critical_chart": "#DC2626",
-      "info": "text-blue-700 bg-blue-50",
-      "info_chart": "#1D4ED8"
-    },
-    "border": {
-      "default": "border-gray-200",
-      "focus": "ring-2 ring-blue-500 ring-offset-1"
+    "dark_mode": {
+      "background": "bg-slate-950",
+      "surface_glass": "bg-slate-900/60",
+      "surface_solid": "bg-slate-900",
+      "border": "border-white/10",
+      "border_subtle": "border-slate-800/50",
+      "text_primary": "text-white",
+      "text_secondary": "text-slate-400",
+      "primary_brand": "bg-blue-500",
+      "primary_brand_hover": "hover:bg-blue-600 hover:text-white",
+      "accent_positive": "text-emerald-400 bg-emerald-500/10",
+      "accent_warning": "text-amber-400 bg-amber-500/10",
+      "accent_critical": "text-rose-400 bg-rose-500/10"
     },
     "chart_palette": [
-      "#1D4ED8",
+      "#2563eb",
       "#059669",
-      "#D97706",
-      "#DC2626",
-      "#4B5563",
-      "#8B5CF6",
-      "#06B6D4"
+      "#d97706",
+      "#e11d48",
+      "#8b5cf6"
     ]
   },
-  "layout_and_spacing": {
-    "philosophy": "Control Room Grid. High density but rigorous alignment.",
-    "grid": {
-      "base": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4",
-      "gap": "gap-4 md:gap-6",
-      "kpi_card": "col-span-1",
-      "primary_chart": "col-span-2 lg:col-span-3",
-      "secondary_chart": "col-span-1 lg:col-span-2",
-      "full_width": "col-span-1 md:col-span-3 lg:col-span-4"
+  "typography": {
+    "fonts": {
+      "heading": "Times New Roman, Times, serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
     },
-    "spacing": {
-      "section_y": "py-8 md:py-12",
-      "card_padding": "p-4 sm:p-6",
-      "page_container": "px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto"
-    },
-    "surface": {
-      "card_style": "rounded-md border border-gray-200 bg-white shadow-sm",
-      "table_style": "w-full text-left border-collapse",
-      "glass_header": "sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200"
+    "hierarchy": {
+      "h1": "font-serif text-4xl sm:text-5xl tracking-tight text-slate-900 dark:text-white",
+      "h2": "font-serif text-2xl sm:text-3xl tracking-tight text-slate-900 dark:text-white",
+      "h3": "font-serif text-xl sm:text-2xl tracking-tight text-slate-900 dark:text-white",
+      "h4": "font-serif text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white",
+      "body": "font-sans text-base text-slate-600 dark:text-slate-400 leading-relaxed",
+      "small_label": "font-sans text-xs uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400 font-semibold"
     }
+  },
+  "surface_strategies": {
+    "global_background": "Set the generated light/dark abstract images as fixed background covers (`bg-cover bg-center bg-fixed`). This is CRITICAL for the glassmorphism effect to work.",
+    "glass_panels": "backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.08)] border",
+    "cards": "Use 'glass_panels' logic. Light mode: `bg-white/60 border-white/40`. Dark mode: `bg-slate-900/60 border-white/10`. Must have internal padding `p-6` or `p-8`.",
+    "modals_dropdowns": "Heavier glass layer. `backdrop-blur-3xl bg-white/80 dark:bg-slate-900/80`.",
+    "buttons": "Primary: Solid color, no glass, for high contrast CTA. Secondary: Glassy `bg-white/20 border-white/30 dark:bg-white/5 dark:border-white/10 hover:bg-white/40`."
+  },
+  "layout_spacing": {
+    "page_wrapper": "min-h-screen relative w-full overflow-x-hidden p-4 md:p-8",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "card_padding": "p-6 md:p-8",
+    "section_spacing": "space-y-8 md:space-y-12"
   },
   "components": {
-    "buttons": {
-      "primary": "inline-flex items-center justify-center rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors",
-      "secondary": "inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors",
-      "danger": "inline-flex items-center justify-center rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+    "upload_page": "Split layout. Left: 3 vertically stacked drag-and-drop file zones for Primary, Secondary, Stock Report. Right: Abstract corporate architecture hero image with a soft gradient overlay. Use `@phosphor-icons/react` for file types.",
+    "overview_dashboard": "Top row: Bento grid of 6 Glassmorphism KPI cards (Distributors, Primary Qty, Secondary Qty, Avg DOH, Critical Count, Overstock Count). Include subtle trend lines in cards. Below: Distributor Data Table.",
+    "distributor_table": "Shadcn Table inside a glass container. Dense rows. Sticky header with subtle backdrop blur. Sortable headers.",
+    "distributor_deep_dive_tabs": "Shadcn Tabs. `TabsList` should be a glass pill (`rounded-full bg-black/5 dark:bg-white/5 backdrop-blur-md p-1`). `TabsTrigger` rounded-full.",
+    "stock_flow_funnel_chart": "Use Recharts ComposedChart or AreaChart to simulate funnel if FunnelChart isn't perfect, or use standard Recharts Funnel. Transparent chart background, sharp contrast on data.",
+    "daily_trend_composed_chart": "Recharts ComposedChart: Bar for stock levels, Line for sales trend. X-Axis: Dates. Tooltips must be glassmorphic.",
+    "sku_deep_dive": "Table with expandable rows (Accordion or standard React state). Expanding a row reveals the Daily Trend ComposedChart for that specific SKU.",
+    "order_timeline": "Vertical flowchart using standard HTML/CSS + Tailwind (a vertical line `w-0.5 bg-border` with relative nodes `absolute -left-2 rounded-full`). Alternating left/right or straight vertical. Distinguish Primary vs Secondary sales nodes.",
+    "ai_health_score": "Radial Bar Chart or Pie Chart from Recharts acting as a ring. Centered text for the score (0-100). Next to it, glassmorphism recommendation cards with icons."
+  },
+  "animations": {
+    "interactions": "All hover states must transition colors and slight transform (`transition-all duration-300 hover:-translate-y-1 hover:shadow-lg`).",
+    "page_load": "Staggered fade-up for dashboard widgets."
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "instruction": "Use Phosphor Icons (Duotone or Regular weight). Provide yarn add @phosphor-icons/react command in main agent instructions."
+  },
+  "media": {
+    "background_light": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/c5330b0f-bd43-4bca-9c4a-6d8c580ebe45/images/db659cd0ee489bfa6dc2522e4c4c46bbb2096c9c6ae8ab2f92dea124d085b381.png",
+      "description": "Abstract minimalist frosted glass gradient for Light Mode background."
     },
-    "inputs": {
-      "default": "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm transition-colors px-3 py-2 border",
-      "file_dropzone": "mt-1 flex justify-center rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 hover:border-blue-500 hover:bg-blue-50 transition-colors"
+    "background_dark": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/c5330b0f-bd43-4bca-9c4a-6d8c580ebe45/images/d70b2bd918cf9856eb6016a7853988e08b6fb0acf1daa694d971e5dccdc1ec64.png",
+      "description": "Abstract dark obsidian frosted glass background for Dark Mode."
     },
-    "badges": {
-      "default": "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-    },
-    "charts": {
-      "library": "Recharts",
-      "tooltip": "bg-white border border-gray-200 shadow-md rounded-md p-3 text-sm font-medium text-gray-900",
-      "axis": "text-xs font-mono text-gray-500",
-      "grid": "stroke-gray-100 stroke-dasharray-3-3"
-    },
-    "shadcn_overrides": {
-      "card": "rounded-md border border-gray-200 shadow-sm",
-      "tabs_list": "h-auto bg-gray-100 p-1 rounded-md",
-      "tabs_trigger": "data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm rounded text-sm font-medium py-1.5 px-3 transition-all",
-      "table_header": "bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wider"
+    "upload_page_hero": {
+      "url": "https://images.unsplash.com/photo-1713981910533-49bd42cafd60?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxjb3Jwb3JhdGUlMjBhYnN0cmFjdCUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3NzUyMDI2NTR8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Black and white corporate abstract architecture photo for the side visual of the upload page."
     }
-  },
-  "icons_and_assets": {
-    "library": "lucide-react",
-    "usage": "Use stroke-width 1.5 for a professional, precise look.",
-    "images": {
-      "avatar": "https://images.unsplash.com/photo-1655249493799-9cee4fe983bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMHBlcnNvbiUyMGhlYWRzaG90fGVufDB8fHx8MTc3NTE0OTAzN3ww&ixlib=rb-4.1.0&q=85",
-      "upload_bg_pattern": "https://images.pexels.com/photos/3137073/pexels-photo-3137073.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-    }
-  },
-  "motion_and_interactions": {
-    "hover": "Subtle shifts. E.g., background darken slightly, borders shift from gray-200 to gray-300.",
-    "transitions": "transition-all duration-200 ease-in-out",
-    "charts_animation": "Slow, smooth render. Recharts default animation with 500ms duration."
-  },
-  "accessibility_and_testing": {
-    "contrast": "Ensure text meets WCAG AA standards (4.5:1 for normal text). Use focus rings on all interactive elements.",
-    "testing_attributes": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"upload-primary-sales-btn\"`, `data-testid=\"kpi-total-revenue\"`)."
   },
   "instructions_to_main_agent": [
-    "Install the required font faces in the main CSS file using the provided import URLs.",
-    "Configure Tailwind with the specified colors and fonts.",
-    "Implement the 6 pages/tabs: Upload Page, Main Dashboard, SKU Deep Dive, Sales Analysis, Stock Analysis, Settings/Column Mapping.",
-    "Use Recharts for all data visualization, applying the specified chart_palette.",
-    "Use lucide-react icons with a 1.5 stroke width for a clean, sharp aesthetic.",
-    "Ensure all components, specifically cards and tables, strictly follow the 'Swiss & High-Contrast' archetype: minimal borders (1px gray-200), no heavy drop shadows, and rigorous alignment.",
-    "The Upload Page should utilize the 'upload_bg_pattern' in a subtle way (e.g., low opacity or masked) to enhance the technical feel without distracting from the drop zones.",
-    "Do NOT use HTML native date pickers or selects; use Shadcn UI components for all complex interactions.",
-    "Make sure all grid structures adhere to the 'Control Room Grid' philosophy outlined in layout_and_spacing.",
-    "Implement all logic in the backend (FastAPI) as in-memory file processing and return robust JSON payloads for the frontend charts."
+    "Install required dependencies: `yarn add @phosphor-icons/react recharts clsx tailwind-merge date-fns`",
+    "Set up Tailwind dark mode using the `class` strategy and configure a theme toggle in the header.",
+    "The entire application wrapper must have a fixed background image that switches based on the theme (use the media URLs provided). This is essential for glassmorphism.",
+    "For Headings, inject a standard serif font stack matching Times New Roman: `font-family: 'Times New Roman', Times, serif;`. Extend tailwind config: `fontFamily: { serif: ['\"Times New Roman\"', 'Times', 'serif'], sans: ['Manrope', 'sans-serif'] }`",
+    "All cards, sidebars, and panels must use the glassmorphism surface strategy: `backdrop-blur-xl bg-white/60 border border-white/40 shadow-lg` for light mode, and `bg-slate-900/60 border border-white/10` for dark mode.",
+    "Ensure Shadcn components are modified to remove their default solid backgrounds and replace them with the glassmorphism utility classes.",
+    "Recharts implementations must have transparent backgrounds, and tooltips must use the glassmorphism panel styles. Use the provided chart_palette for colors.",
+    "Include standard `data-testid` on all interactable elements for testing."
   ]
 }
