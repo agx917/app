@@ -48,6 +48,18 @@ Current Stock = Opening Stock (Prev Month Closing) + Primary (MTD) − Secondary
 
 ## What's Implemented
 
+### SKU Deep Dive Math (Fully Verified - 34/34 tests pass)
+- [x] Opening stock per SKU from stock_report `Closing Stock Qty (StdUnit)` column
+- [x] Primary qty + value per SKU from primary_sales
+- [x] Secondary qty + value per SKU from secondary_sales
+- [x] Current Stock = Opening + Primary − Secondary (per SKU)
+- [x] SKU C edge case: no primary this month → current = opening − secondary ✅
+- [x] Daily running balance starts from opening_stock (not 0)
+- [x] Daily field: `current_stock` (renamed from running_balance)
+- [x] Opening stock display above daily chart
+- [x] Daily table: Date, Primary In, Primary ₹, Secondary Out, Secondary ₹, Current Stock Qty
+- [x] Daily chart: Primary In (blue bar) + Secondary Out (red bar) + Current Stock (purple line)
+
 ### UploadPage (Complete)
 - [x] 3 drag-and-drop / click-to-browse upload zones (Primary, Secondary, Stock)
 - [x] Dark mode toggle with background image switching
