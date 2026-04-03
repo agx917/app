@@ -142,9 +142,9 @@ class TestDistributorDetail:
         res = requests.get(f"{BASE_URL}/api/session/{SESSION_ID}/distributor/{encoded}/timeline")
         assert res.status_code == 200
         data = res.json()
-        assert 'orders' in data
-        assert 'total_orders' in data
-        print(f"PASS: Timeline for '{dist_name}': {data['total_orders']} orders")
+        assert 'days' in data
+        assert 'total_days' in data
+        print(f"PASS: Timeline for '{dist_name}': {data['total_days']} days")
 
     def test_distributor_recommendation(self):
         dist_name = self._get_first_dist()

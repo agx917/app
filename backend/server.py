@@ -729,10 +729,7 @@ async def _get_distributor_detail(session_id: str, dist_name: str):
     }
     return result
 
-@api_router.get("/session/{session_id}/distributor/{dist_name:path}")
-async def get_distributor_detail(session_id: str, dist_name: str):
-    return await _get_distributor_detail(session_id, dist_name)
-
+# NOTE: detail route registered AFTER sub-routes to avoid wildcard path capturing /skus, /timeline etc.
 # ============================
 # SKU TABLE
 # ============================
@@ -1283,6 +1280,12 @@ async def get_columns(session_id: str):
 @api_router.get("/health")
 async def health_check():
     return {"status": "ok", "active_sessions": len(sessions)}
+
+# NOTE: detail route MUST be registered LAST among distributor routes
+# to prevent {dist_name:path} from swallowing /skus, /timeline, /recommendation suffixes
+@api_router.get("/session/{session_id}/distributor/{dist_name:path}")
+async def get_distributor_detail(session_id: str, dist_name: str):
+    return await _get_distributor_detail(session_id, dist_name)
 
 app.include_router(api_router)
 app.add_middleware(
