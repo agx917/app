@@ -32,23 +32,23 @@ const STATUS_CONFIG = {
 
 function SummaryCard({ label, value, sub, icon: Icon, color = 'blue', testId }) {
   const colorMap = {
-    blue:    { bg: 'bg-blue-50',    text: 'text-blue-700',    icon: 'text-blue-500' },
-    emerald: { bg: 'bg-emerald-50', text: 'text-emerald-700', icon: 'text-emerald-500' },
-    amber:   { bg: 'bg-amber-50',   text: 'text-amber-700',   icon: 'text-amber-500' },
-    red:     { bg: 'bg-red-50',     text: 'text-red-700',     icon: 'text-red-500' },
-    violet:  { bg: 'bg-violet-50',  text: 'text-violet-700',  icon: 'text-violet-500' },
-    slate:   { bg: 'bg-slate-50',   text: 'text-slate-700',   icon: 'text-slate-500' },
+    blue:    { bg: 'bg-blue-50 dark:bg-blue-900/20',    text: 'text-blue-700 dark:text-blue-400',    icon: 'text-blue-500 dark:text-blue-400' },
+    emerald: { bg: 'bg-emerald-50 dark:bg-emerald-900/20', text: 'text-emerald-700 dark:text-emerald-400', icon: 'text-emerald-500 dark:text-emerald-400' },
+    amber:   { bg: 'bg-amber-50 dark:bg-amber-900/20',   text: 'text-amber-700 dark:text-amber-400',   icon: 'text-amber-500 dark:text-amber-400' },
+    red:     { bg: 'bg-red-50 dark:bg-red-900/20',     text: 'text-red-700 dark:text-red-400',     icon: 'text-red-500 dark:text-red-400' },
+    violet:  { bg: 'bg-violet-50 dark:bg-violet-900/20',  text: 'text-violet-700 dark:text-violet-400',  icon: 'text-violet-500 dark:text-violet-400' },
+    slate:   { bg: 'bg-slate-50 dark:bg-slate-800',   text: 'text-slate-700 dark:text-slate-300',   icon: 'text-slate-500 dark:text-slate-400' },
   };
   const c = colorMap[color] || colorMap.blue;
   return (
-    <div data-testid={testId} className="bg-white border border-gray-200 rounded-md p-4 flex items-start gap-3">
+    <div data-testid={testId} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md p-4 flex items-start gap-3">
       <div className={`w-9 h-9 rounded-md ${c.bg} flex items-center justify-center flex-shrink-0`}>
         <Icon size={18} className={c.icon} strokeWidth={1.5} />
       </div>
       <div className="min-w-0">
-        <p className="text-xs text-gray-400 mb-0.5 uppercase tracking-wider font-semibold">{label}</p>
-        <p className={`text-2xl font-black ${c.text}`} style={{ fontFamily: 'Chivo, sans-serif' }}>{value}</p>
-        {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
+        <p className="text-xs text-gray-400 dark:text-gray-500 mb-0.5 uppercase tracking-wider font-semibold">{label}</p>
+        <p className={`text-2xl font-black ${c.text}`} style={{ fontFamily: "'Times New Roman', Times, serif" }}>{value}</p>
+        {sub && <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{sub}</p>}
       </div>
     </div>
   );
@@ -138,8 +138,8 @@ export default function Overview() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <NavBar sessionId={sessionId} onRefresh={fetchData} dateRange={data?.dateRange} />
+    <div className="min-h-screen bg-slate-50 dark:bg-gray-950 transition-colors">
+      <NavBar sessionId={sessionId} onRefresh={fetchData} dateRange={data?.date_range} />
 
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 py-6">
         {/* Summary KPI Row */}
