@@ -1,0 +1,37 @@
+{
+  "summary": "Full backend + frontend validation of SKU Deep Dive math fix. Backend: 34/34 math tests pass. Frontend: All SKU values, daily chart, opening stock display, running balance verified via Playwright with actual file uploads.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/tmp/test_sku_math.py"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Route ordering is correct: /skus, /sku-daily, /timeline, /recommendation are all registered before /{dist_name:path} detail route - no regression."
+  ],
+  "updated_files": [],
+  "success_rate": {
+    "backend": "100% (34/34 math tests + all API endpoints)",
+    "frontend": "100% - all SKU values correct, charts render, daily table shows current_stock"
+  },
+  "seed_data_creation": "Created /tmp/ui_primary.xlsx, /tmp/ui_secondary.xlsx, /tmp/ui_stock.xlsx for browser testing",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "SKU math fix fully verified. Backend /skus returns correct opening_stock per SKU from stock_report Closing Stock Qty column. /sku-daily returns 'current_stock' field (not running_balance) and opening_stock per SKU. Formula Current Stock = Opening + Primary - Secondary is correct for all 3 SKUs including SKU C (no primary, only secondary). Daily running balance starts from opening (not 0). Frontend chart uses current_stock dataKey, shows 3 series (Primary In blue bar, Secondary Out red bar, Current Stock Qty purple line). Opening stock display line appears above daily chart. Daily table columns: Date, Primary In, Primary ₹, Secondary Out, Secondary ₹, Current Stock Qty. All distributor-level KPI totals match sum of SKUs.",
+  "verified_scenarios": {
+    "SKU_A": "opening=120, primary=60, secondary=45, current=135 ✅",
+    "SKU_B": "opening=80, primary=40, secondary=30, current=90 ✅",
+    "SKU_C_no_primary": "opening=50, primary=0, secondary=20, current=30 ✅",
+    "daily_balance_start": "SKU A day1: 120+60=180 ✅",
+    "distributor_total": "opening=250, primary=100, secondary=95, current=255 ✅",
+    "current_stock_field": "daily rows use 'current_stock' key not 'running_balance' ✅",
+    "opening_stock_display": "Opening Stock (Prev Month Closing): 120 units shown above chart ✅"
+  }
+}

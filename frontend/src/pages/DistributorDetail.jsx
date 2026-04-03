@@ -346,6 +346,15 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                               <div className="h-36 rounded-xl skeleton" />
                             ) : daily.length > 0 ? (
                               <>
+                                {/* Opening stock line */}
+                                {skuDaily?.skus?.[sku.sku_name]?.opening_stock > 0 && (
+                                  <div className="mb-3 flex items-center gap-2 px-2 py-2 bg-slate-100/60 dark:bg-white/5 rounded-lg border border-slate-200/60 dark:border-white/8">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Opening Stock (Prev Month Closing):</span>
+                                    <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400">
+                                      {fmt(skuDaily.skus[sku.sku_name].opening_stock)} units
+                                    </span>
+                                  </div>
+                                )}
                                 <ResponsiveContainer width="100%" height={168}>
                                   <ComposedChart data={daily} margin={{ top:0, right:8, bottom:0, left:0 }}>
                                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.15)" />
@@ -355,7 +364,7 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                                     <Legend iconSize={8} wrapperStyle={{ fontSize:10 }} />
                                     <Bar dataKey="primary_qty"    name="Primary In"     fill="#2563eb" opacity={0.8}  radius={[2,2,0,0]} />
                                     <Bar dataKey="secondary_qty"  name="Secondary Out"  fill="#e11d48" opacity={0.75} radius={[2,2,0,0]} />
-                                    <Line dataKey="running_balance" name="Running Balance" stroke="#8b5cf6" strokeWidth={2} dot={{ r:3, fill:'#8b5cf6' }} type="monotone" />
+                                    <Line dataKey="current_stock" name="Current Stock Qty" stroke="#8b5cf6" strokeWidth={2} dot={{ r:3, fill:'#8b5cf6' }} type="monotone" />
                                   </ComposedChart>
                                 </ResponsiveContainer>
                                 {/* Running balance table */}
@@ -363,7 +372,7 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                                   <table className="w-full text-xs">
                                     <thead>
                                       <tr className="border-b border-blue-100/60 dark:border-blue-500/15">
-                                        {['Date','Primary In','Primary ₹','Secondary Out','Secondary ₹','Balance'].map(h => (
+                                        {['Date','Primary In','Primary ₹','Secondary Out','Secondary ₹','Current Stock Qty'].map(h => (
                                           <th key={h} className="px-2.5 py-2 text-left font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{h}</th>
                                         ))}
                                       </tr>
@@ -376,7 +385,7 @@ function SKUTab({ skuData, skuDaily, loadingSkus, loadingDaily }) {
                                           <td className="px-2.5 py-2 font-mono text-blue-400 dark:text-blue-500">{d.primary_value > 0 ? `₹${fmt(d.primary_value)}` : '—'}</td>
                                           <td className="px-2.5 py-2 font-mono text-rose-600 dark:text-rose-400 font-bold">{d.secondary_qty > 0 ? `−${fmt(d.secondary_qty)}` : '—'}</td>
                                           <td className="px-2.5 py-2 font-mono text-rose-400 dark:text-rose-500">{d.secondary_value > 0 ? `₹${fmt(d.secondary_value)}` : '—'}</td>
-                                          <td className="px-2.5 py-2 font-mono font-black text-violet-700 dark:text-violet-400">{fmt(d.running_balance)}</td>
+                                          <td className="px-2.5 py-2 font-mono font-black text-violet-700 dark:text-violet-400">{fmt(d.current_stock)}</td>
                                         </tr>
                                       ))}
                                     </tbody>

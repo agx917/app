@@ -826,31 +826,85 @@ async def get_distributor_skus(session_id: str, dist_name: str):
                     skus[sk_nm]['secondary_qty'] = round(skus[sk_nm]['secondary_qty'] + sq, 4)
                     skus[sk_nm]['secondary_value'] = round(skus[sk_nm]['secondary_value'] + sv, 4)
 
-    # Compute current stock and price per SKU
+    # ── STEP 3: Opening stock per SKU from stock_report (previous month's closing = current opening) ──
+    if "stock_report" in files:
+        df_st = files["stock_report"]["df"].copy()
+        m_st = col_maps["stock_report"]
+        dist_col_st = m_st.get('dist_name') or m_st.get('dist_id')
+        sku_col_st  = m_st.get('sku_name') or m_st.get('sku_id')
+        qty_col_st  = m_st.get('opening_qty_std')   # Closing of prev month = this month's opening
+        val_col_st  = m_st.get('opening_value')
+        ind_price_st = m_st.get('indicative_price')
+        vel_col_st  = m_st.get('velocity')
+        cat_col_st  = m_st.get('category')
+
+        if dist_col_st and dist_col_st in df_st.columns and sku_col_st and sku_col_st in df_st.columns:
+            st_df = filter_dist_fuzzy(df_st, dist_col_st, dist_name)
+            if len(st_df) > 0:
+                for col in [qty_col_st, val_col_st, ind_price_st, vel_col_st]:
+                    if col and col in st_df.columns:
+                        st_df[col] = to_num(st_df[col])
+                for _, row in st_df.iterrows():
+                    sk_nm = safe_str(row.get(sku_col_st, ''))
+                    if not sk_nm:
+                        continue
+                    if sk_nm not in skus:
+                        skus[sk_nm] = {
+                            'sku_id': sk_nm, 'sku_name': sk_nm,
+                            'category': safe_str(row.get(cat_col_st, '')) if cat_col_st and cat_col_st in st_df.columns else '',
+                            'sub_category': '', 'division': '',
+                            'opening_stock': 0, 'opening_value': 0,
+                            'primary_qty': 0, 'primary_value': 0,
+                            'secondary_qty': 0, 'secondary_value': 0,
+                            'current_stock': 0, 'current_value': 0,
+                            'velocity': 0, 'stock_days': 0, 'stock_status': 'normal',
+                            'price_per_unit': 0,
+                        }
+                    op_qty = safe_float(row.get(qty_col_st, 0)) if qty_col_st and qty_col_st in st_df.columns else 0
+                    op_val = safe_float(row.get(val_col_st, 0)) if val_col_st and val_col_st in st_df.columns else 0
+                    ind_p  = safe_float(row.get(ind_price_st, 0)) if ind_price_st and ind_price_st in st_df.columns else 0
+                    vel_st = safe_float(row.get(vel_col_st, 0)) if vel_col_st and vel_col_st in st_df.columns else 0
+                    skus[sk_nm]['opening_stock'] = round(op_qty, 2)
+                    skus[sk_nm]['opening_value'] = round(op_val, 2)
+                    if ind_p > 0:
+                        skus[sk_nm]['_indicative_price'] = round(ind_p, 2)
+                    if vel_st > 0:
+                        skus[sk_nm]['_stock_velocity'] = round(vel_st, 4)
+                    if not skus[sk_nm].get('category') and cat_col_st and cat_col_st in st_df.columns:
+                        skus[sk_nm]['category'] = safe_str(row.get(cat_col_st, ''))
+
+    # ── STEP 4: Compute current stock, price, velocity, DOH per SKU ──
     session_date_range = session.get('date_range')
-    n_days = session_date_range['days'] if session_date_range else 1
+    n_days = max(session_date_range['days'] if session_date_range else 1, 1)
     for key, sku in skus.items():
-        # Price from price map
-        price = sku_prices.get(sku['sku_name'], sku_prices.get(sku['sku_id'], 0))
-        sku['price_per_unit'] = round(price, 2)
+        # Price hierarchy: primary price map → indicative price from stock → derived from primary
+        price = sku_prices.get(sku['sku_name'], sku_prices.get(sku.get('sku_id', ''), 0))
+        if price == 0:
+            price = sku.pop('_indicative_price', 0)
         if price == 0 and sku['primary_qty'] > 0:
             price = sku['primary_value'] / sku['primary_qty']
-            sku['price_per_unit'] = round(price, 2)
+        else:
+            sku.pop('_indicative_price', None)
+        sku['price_per_unit'] = round(price, 2)
 
-        op = sku['opening_stock']
+        # FORMULA: Current Stock = Opening Stock + Primary (MTD) − Secondary (MTD)
+        op  = sku['opening_stock']
         pri = sku['primary_qty']
         sec = sku['secondary_qty']
-        sku['current_stock'] = round(max(0.0, op + pri - sec), 2)
-        sku['current_value'] = round(sku['current_stock'] * price, 2)
-        sku['primary_qty'] = round(pri, 2)
+        current = max(0.0, op + pri - sec)
+        sku['current_stock'] = round(current, 2)
+        sku['current_value'] = round(current * price, 2)
+        sku['primary_qty']   = round(pri, 2)
         sku['primary_value'] = round(sku['primary_value'], 2)
         sku['secondary_qty'] = round(sec, 2)
         sku['secondary_value'] = round(sku['secondary_value'], 2)
 
-        # Velocity & DOH
-        vel = sec / n_days if sec > 0 and n_days > 0 else 0
-        sku['velocity'] = round(vel, 3)
-        sku['stock_days'] = round(min(sku['current_stock'] / vel, 9999) if vel > 0 else 0, 1)
+        # Velocity: prefer stock-file velocity, else compute from secondary/days
+        vel = sku.pop('_stock_velocity', 0)
+        if vel <= 0 and sec > 0:
+            vel = sec / n_days
+        sku['velocity']   = round(vel, 3)
+        sku['stock_days'] = round(min(current / vel, 9999) if vel > 0 else 0, 1)
         sku['stock_status'] = get_stock_status(sku['stock_days'])
 
     sku_list = sorted(list(skus.values()),
@@ -931,10 +985,28 @@ async def get_sku_daily(session_id: str, dist_name: str):
                     sku_data[sk]['secondary_by_date'][d]['qty'] += safe_float(row.get(qty_col, 0))
                     sku_data[sk]['secondary_by_date'][d]['value'] += safe_float(row.get(val_col, 0))
 
+    # ── Load opening stock per SKU from stock_report ──
+    sku_opening: Dict[str, float] = {}
+    if "stock_report" in files:
+        df_st = files["stock_report"]["df"].copy()
+        m_st  = col_maps["stock_report"]
+        dist_col_st = m_st.get('dist_name') or m_st.get('dist_id')
+        sku_col_st  = m_st.get('sku_name') or m_st.get('sku_id')
+        qty_col_st  = m_st.get('opening_qty_std')  # prev month closing = current opening
+        if dist_col_st and dist_col_st in df_st.columns and sku_col_st and sku_col_st in df_st.columns and qty_col_st and qty_col_st in df_st.columns:
+            st_df = filter_dist_fuzzy(df_st, dist_col_st, dist_name)
+            if len(st_df) > 0:
+                st_df[qty_col_st] = to_num(st_df[qty_col_st])
+                for _, row in st_df.iterrows():
+                    sk_nm = safe_str(row.get(sku_col_st, ''))
+                    if sk_nm:
+                        sku_opening[sk_nm] = round(safe_float(row.get(qty_col_st, 0)), 2)
+
     output = {}
     for sk_nm, data in sku_data.items():
         all_dates = sorted(set(list(data['primary_by_date'].keys()) + list(data['secondary_by_date'].keys())))
-        balance = 0.0
+        opening   = sku_opening.get(sk_nm, 0.0)   # ← start from real opening stock
+        balance   = opening
         daily = []
         for d in all_dates:
             pq = data['primary_by_date'].get(d, {}).get('qty', 0)
@@ -944,15 +1016,16 @@ async def get_sku_daily(session_id: str, dist_name: str):
             balance = max(0.0, balance + pq - sq)
             daily.append({
                 'date': d,
-                'primary_qty': round(pq, 2), 'primary_value': round(pv, 2),
+                'primary_qty':   round(pq, 2), 'primary_value':   round(pv, 2),
                 'secondary_qty': round(sq, 2), 'secondary_value': round(sv, 2),
-                'running_balance': round(balance, 2)
+                'current_stock': round(balance, 2),   # renamed: running_balance → current_stock
             })
         output[sk_nm] = {
-            'sku_name': sk_nm,
-            'total_primary': round(sum(d['primary_qty'] for d in daily), 2),
-            'total_secondary': round(sum(d['secondary_qty'] for d in daily), 2),
-            'current_balance': round(balance, 2),
+            'sku_name':       sk_nm,
+            'opening_stock':  round(opening, 2),
+            'total_primary':  round(sum(d['primary_qty']   for d in daily), 2),
+            'total_secondary':round(sum(d['secondary_qty'] for d in daily), 2),
+            'current_balance':round(balance, 2),
             'daily': daily
         }
     return {"skus": output, "total_skus": len(output)}
