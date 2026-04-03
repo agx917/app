@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Upload, FileSpreadsheet, CheckCircle2, AlertCircle, ArrowRight, X, Loader2, Lock } from 'lucide-react';
+import { Upload, FileSpreadsheet, CheckCircle2, AlertCircle, ArrowRight, X, Loader2 } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -11,13 +11,12 @@ const FILE_SLOTS = [
   {
     key: 'primary_sales',
     label: 'Primary Sales',
-    sublabel: 'Primary Order Report',
-    description: 'Distributor dispatch orders, invoice data, primary offtake records (V4 format supported)',
+    sublabel: 'Primary Order Report (V4)',
+    description: 'Distributor dispatch orders, invoice data, primary offtake. Columns: Order No, Date, Distributor, Product, Qty (StdUnit), Net Value',
     color: 'blue',
     borderColor: 'border-blue-200',
     bgColor: 'bg-blue-50',
     iconColor: 'text-blue-600',
-    badgeColor: 'bg-blue-100 text-blue-700',
     dotColor: 'bg-blue-600',
     required: true,
   },
@@ -25,41 +24,25 @@ const FILE_SLOTS = [
     key: 'secondary_sales',
     label: 'Secondary Sales',
     sublabel: 'Secondary Order Dump',
-    description: 'Retailer-level secondary offtake, market sales dump with distributor & product details',
+    description: 'Retailer-level secondary offtake. Columns: Order Date, Distributor, Product, Qty (StdUnit), Sale Value, Beat, Outlet Name',
     color: 'emerald',
     borderColor: 'border-emerald-200',
     bgColor: 'bg-emerald-50',
     iconColor: 'text-emerald-600',
-    badgeColor: 'bg-emerald-100 text-emerald-700',
     dotColor: 'bg-emerald-600',
     required: false,
   },
   {
     key: 'stock_report',
-    label: 'Stock Report',
-    sublabel: 'Opening / Closing Stock (V4)',
-    description: 'Opening & closing stock with primary/secondary sales, velocity & stock days per SKU',
+    label: 'Opening / Closing Stock',
+    sublabel: 'Stock Report V4 (or Previous Month Closing)',
+    description: 'Opening & closing stock per distributor per SKU with primary/secondary sales, velocity & stock days. Upload current or previous month\'s file.',
     color: 'amber',
     borderColor: 'border-amber-200',
     bgColor: 'bg-amber-50',
     iconColor: 'text-amber-600',
-    badgeColor: 'bg-amber-100 text-amber-700',
     dotColor: 'bg-amber-600',
     required: false,
-  },
-  {
-    key: 'reference_stock',
-    label: 'Reference Opening Stock',
-    sublabel: 'Previous Month Closing (Frozen)',
-    description: 'Previous month\'s closing stock — used as opening reference for current period. This file is locked as baseline.',
-    color: 'slate',
-    borderColor: 'border-slate-200',
-    bgColor: 'bg-slate-50',
-    iconColor: 'text-slate-500',
-    badgeColor: 'bg-slate-100 text-slate-600',
-    dotColor: 'bg-slate-400',
-    required: false,
-    frozen: true,
   },
 ];
 
@@ -174,7 +157,7 @@ export default function UploadPage() {
         </div>
 
         {/* Upload Zones Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8" data-testid="upload-zones">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8" data-testid="upload-zones">
           {FILE_SLOTS.map((slot) => {
             const file = files[slot.key];
             const isDragging = dragOver === slot.key;
@@ -211,11 +194,6 @@ export default function UploadPage() {
                         </span>
                         {slot.required && (
                           <span className="text-xs bg-blue-100 text-blue-600 px-1.5 py-0.5 rounded font-semibold">Required</span>
-                        )}
-                        {slot.frozen && (
-                          <span className="flex items-center gap-1 text-xs bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-semibold">
-                            <Lock size={9} /> Frozen Ref
-                          </span>
                         )}
                       </div>
                       <p className="text-xs text-gray-400 mt-0.5" style={{ fontFamily: 'IBM Plex Mono, monospace' }}>
@@ -263,19 +241,15 @@ export default function UploadPage() {
         <div className="flex flex-wrap items-center gap-4 bg-white border border-gray-200 rounded-lg px-5 py-3 mb-8 text-xs text-gray-500">
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 bg-blue-600 rounded-full" />
-            <span>Primary Sales — orders, qty, value, product, distributor, date</span>
+            <span>Primary — orders, distributor, product, qty (StdUnit), net value, date</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 bg-emerald-500 rounded-full" />
-            <span>Secondary Sales — retailer offtake, secondary qty &amp; value</span>
+            <span>Secondary — outlet-level offtake, distributor, product, sale value, order date</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 bg-amber-500 rounded-full" />
-            <span>Stock Report — opening/closing stock, velocity, DOH per SKU</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <Lock size={10} className="text-slate-400" />
-            <span>Reference — previous month closing = current opening baseline</span>
+            <span>Stock — opening &amp; closing stock, velocity, stock days per distributor per SKU</span>
           </div>
         </div>
 

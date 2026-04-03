@@ -78,23 +78,27 @@ def get_primary_col_map(df: pd.DataFrame) -> Dict:
 def get_secondary_col_map(df: pd.DataFrame) -> Dict:
     cols = list(df.columns)
     return {
-        'date': fuzzy_find(cols, 'Date Time', 'DateTime', 'Date', 'OrderDate'),
-        'order_id': fuzzy_find(cols, 'Order Id', 'OrderId'),
-        'dist_id': fuzzy_find(cols, 'Distributor ErpId', 'DistributorErpId'),
-        'dist_name': fuzzy_find(cols, 'Distributor', 'DistributorName'),
-        'super_id': fuzzy_find(cols, 'Super Stockist ErpId', 'SuperStockistErpId'),
-        'super_name': fuzzy_find(cols, 'SuperStockist Name', 'SuperStockistName'),
+        'date': fuzzy_find(cols, 'Order Date', 'Date Time', 'DateTime', 'OrderDate', 'Date'),
+        'order_id': fuzzy_find(cols, 'Order No', 'Order Id', 'OrderId', 'OrderNo'),
+        'dist_id': fuzzy_find(cols, 'Distributor Erp Id', 'Distributor ErpId', 'DistributorErpId'),
+        'dist_name': fuzzy_find(cols, 'Distributor', 'DistributorName', 'DistributorLocalName'),
+        'super_id': fuzzy_find(cols, 'SuperStockist ErpId', 'SuperStockistErpId'),
+        'super_name': fuzzy_find(cols, 'SuperStockist', 'SuperStockist Name', 'SuperStockistName'),
         'sku_id': fuzzy_find(cols, 'Product ErpId', 'ProductErpId'),
         'sku_name': fuzzy_find(cols, 'Product', 'ProductName'),
-        'qty_std': fuzzy_find(cols, 'Qty( StdUnit )', 'QtyStdUnit', 'SecondaryQtyStdUnit', 'Secondary Qty StdUnit'),
-        'qty_unit': fuzzy_find(cols, 'Qty( Unit )', 'QtyUnit'),
-        'net_value': fuzzy_find(cols, 'Net Order Value', 'NetOrderValue', 'Secondary Value'),
+        'qty_std': fuzzy_find(cols, 'Qty ( StdUnit )', 'Qty( StdUnit )', 'QtyStdUnit'),
+        'qty_unit': fuzzy_find(cols, 'Qty ( Unit )', 'Qty( Unit )', 'QtyUnit'),
+        'net_value': fuzzy_find(cols, 'Sale Value', 'Net Value', 'SaleValue', 'NetValue', 'Net Order Value'),
         'category': fuzzy_find(cols, 'PrimaryCategory', 'Primary Category'),
         'sub_category': fuzzy_find(cols, 'SecondaryCategory', 'Secondary Category'),
-        'route': fuzzy_find(cols, 'Route', 'Beat', 'RouteName'),
-        'retailer': fuzzy_find(cols, 'Retailer', 'Customer', 'Shop', 'Outlet'),
+        'division': fuzzy_find(cols, 'ProductDivision', 'Product Division'),
+        'beat': fuzzy_find(cols, 'Beat', 'BeatERPId'),
+        'territory': fuzzy_find(cols, 'Territory', 'Territory Actual'),
+        'outlet_id': fuzzy_find(cols, 'Outlet Erp Id', 'OutletErpId'),
+        'outlet_name': fuzzy_find(cols, 'Outlet Name', 'OutletName'),
         'zone': fuzzy_find(cols, 'Zone'),
         'region': fuzzy_find(cols, 'Region'),
+        'state': fuzzy_find(cols, 'Distributor State', 'State'),
     }
 
 def get_stock_col_map(df: pd.DataFrame) -> Dict:
@@ -119,10 +123,10 @@ def get_stock_col_map(df: pd.DataFrame) -> Dict:
         'primary_qty_std': fuzzy_find(cols, 'Primary Sales Qty ( StdUnit )', 'PrimarySalesQtyStdUnit'),
         'primary_qty_unit': fuzzy_find(cols, 'Primary Sales Qty ( Unit )', 'PrimarySalesQtyUnit'),
         'primary_value': fuzzy_find(cols, 'Primary Sales Value', 'PrimarySalesValue'),
-        'secondary_qty_std': fuzzy_find(cols, 'Total Secondary Qty ( StdUnit )', 'TotalSecondaryQtyStdUnit'),
+        'secondary_qty_std': fuzzy_find(cols, 'Distributor Secondary Qty ( StdUnit )', 'DistributorSecondaryQtyStdUnit', 'Total Secondary Qty ( StdUnit )', 'TotalSecondaryQtyStdUnit'),
         'actual_secondary_qty_std': fuzzy_find(cols, 'Actual Secondary Qty ( StdUnit )', 'ActualSecondaryQtyStdUnit'),
         'dist_secondary_qty_std': fuzzy_find(cols, 'Distributor Secondary Qty ( StdUnit )', 'DistributorSecondaryQtyStdUnit'),
-        'secondary_value': fuzzy_find(cols, 'Total Secondary Value', 'TotalSecondaryValue'),
+        'secondary_value': fuzzy_find(cols, 'Distributor Secondary Value', 'DistributorSecondaryValue', 'Total Secondary Value', 'TotalSecondaryValue'),
         'actual_secondary_value': fuzzy_find(cols, 'Actual Secondary Value', 'ActualSecondaryValue'),
         'velocity': fuzzy_find(cols, 'Per Day Stock utilization (Std Unit)', 'PerDayStockutilizationStdUnit', 'Per Day Stock Utilization'),
         'stock_days': fuzzy_find(cols, 'Stock Days', 'StockDays', 'DaysOnHand'),
@@ -255,7 +259,6 @@ async def upload_files(
     primary_sales: Optional[UploadFile] = File(None),
     secondary_sales: Optional[UploadFile] = File(None),
     stock_report: Optional[UploadFile] = File(None),
-    reference_stock: Optional[UploadFile] = File(None),
 ):
     session_id = str(uuid.uuid4())
     session = {
@@ -270,7 +273,6 @@ async def upload_files(
         ("primary_sales", primary_sales, get_primary_col_map),
         ("secondary_sales", secondary_sales, get_secondary_col_map),
         ("stock_report", stock_report, get_stock_col_map),
-        ("reference_stock", reference_stock, get_reference_col_map),
     ]
 
     detected_info = {}
@@ -419,8 +421,8 @@ async def get_distributors(session_id: str):
                         'actual_secondary_qty': round(actual_sec, 2),
                         'secondary_value': round(safe_float(row.get(m.get('secondary_value'), 0)), 2),
                         'velocity': round(vel, 2),
-                        'stock_days': round(sd, 1),
-                        'stock_status': get_stock_status(sd),
+                        'stock_days': round(min(sd, 999), 1),
+                        'stock_status': get_stock_status(min(sd, 999)),
                         'primary_qty_mtd': round(pri, 2),
                         'primary_value_mtd': round(safe_float(row.get(m.get('primary_value'), 0)), 2),
                     }
